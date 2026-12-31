@@ -2,115 +2,74 @@
   <img src="./public/crawlers-banner.svg" alt="Crawlers" width="100%" />
 </p>
 
+<h3 align="center">AI tools indexed by what they do, not by who hypes them.</h3>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/status-active-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="status" />
-  <img src="https://img.shields.io/badge/tools-989-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="tools indexed" />
-  <img src="https://img.shields.io/badge/categories-170-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="categories" />
-  <img src="https://img.shields.io/badge/stack-next.js%20%7C%20supabase%20%7C%20cloudflare-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="stack" />
-  <img src="https://img.shields.io/badge/license-MPL--2.0-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="license" />
+  <a href="https://crawlers.dpdns.org"><b>Open the directory</b></a> ·
+  <a href="#local-setup">Run it locally</a> ·
+  <a href="#how-categorization-works">How it works</a> ·
+  <a href="#roadmap">Roadmap</a>
 </p>
 
-Crawlers is a directory of AI tools, platforms, and bots categorized strictly by use case and functional role rather than brand hype. Built for developers, researchers, and technical workflows that need precise tool discovery, it indexes ~989 tools across 170 categories and 8 core sections, delivered as a terminal-inspired, dark-mode index built for scannability and speed.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="status: active" />
+  <img src="https://img.shields.io/badge/tools-989-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="989 tools" />
+  <img src="https://img.shields.io/badge/categories-170-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="170 categories" />
+  <img src="https://img.shields.io/badge/license-MPL--2.0-a6e22e?style=flat-square&amp;labelColor=0d1117" alt="license: MPL-2.0" />
+</p>
 
-**Live:** [crawlers.dpdns.org](https://crawlers.dpdns.org)
+Crawlers is a directory of AI tools, platforms and bots for developers, researchers and technical workflows. It indexes about 989 tools across 170 categories and 8 sections, in a terminal-style dark interface built for scanning.
 
-<br>
+| Homepage | Category view | Tool detail |
+| :-: | :-: | :-: |
+| ![Homepage](./public/screenshot-home.png) | ![Category view](./public/screenshot-category.png) | ![Tool detail](./public/screenshot-detail.png) |
 
-## Contents
+## `$ crawlers --features`
 
-- [Features](#features)
-- [How Categorization Works](#how-categorization-works)
-- [Screenshots](#screenshots)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Local Setup](#local-setup)
-- [Deployment](#deployment-notes)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+**Finding tools**
 
-<br>
+- **Categories:** 170 functional categories in 8 top-level sections.
+- **Tag cross-links:** related use cases connect across category boundaries.
+- **Trending badges:** calculated from real view logs.
 
-## Features
+**Keeping it trustworthy**
 
-| | |
-|---|---|
-| **Categorized Indexing** | ~989 AI tools organized across 170 categories in 8 top-level sections. |
-| **Automated Link Verification** | Custom link-checking Edge Function monitors URL health and flags stale entries. |
-| **Data-Driven Trending Badges** | Popularity and trending indicators calculated from real view-log telemetry, not static metrics. |
-| **API & Route Hardening** | Mandatory sign-in gating on API endpoints, standardized 401 JSON error responses, client-side inactivity timeouts. |
-| **Tag Cross-Linking** | Structural tag taxonomy linking related tool use cases across category boundaries. |
-| **Security Engineering** | Strict CSP, custom `_headers` rules, Supabase RLS policies, environment isolation. |
-| **SEO & GEO** | Automated JSON-LD structured data, canonical tagging, and `/llms.txt` for AI agents. |
+- **Link checks:** an Edge Function monitors URLs and flags stale entries.
+- **Hardened API:** sign-in required, standard `401` JSON errors and client-side inactivity timeouts.
+- **Security:** strict CSP, custom `_headers`, Supabase RLS and isolated environments.
+- **SEO and GEO:** JSON-LD, canonical tags and `/llms.txt` for AI agents.
 
-<br>
+## How categorization works
 
-## How Categorization Works
-
-Tools aren't sorted by brand or popularity — they're indexed by what they actually do.
-
-```text
-crawl → scrape (robots.txt-compliant, rate-limited) → dedupe
-     → classify into section / category / tags
-     → rewrite listing copy in-house (no verbatim scraped text)
-     → link-check pass (staleness badge if unreachable)
-     → publish
+```mermaid
+flowchart LR
+    A[Crawl] --> B[Scrape] --> C[Dedupe] --> D[Classify] --> E[Rewrite in-house] --> F[Link check] --> G[Publish]
 ```
 
-8 top-level sections break down into 170 categories, so a listing for something like a "background removal API" sits under a specific functional category rather than a catch-all "Image Tools" bucket. Tags cross-link related categories so adjacent use cases (e.g. background removal ↔ image upscaling) stay discoverable from either side.
+Scraping respects `robots.txt` and is rate-limited, and listing copy is rewritten rather than copied. Unreachable links get a staleness badge.
 
-<br>
+A "background removal API" sits in its own functional category, not a catch-all "Image Tools" bucket. Tags keep neighbors such as image upscaling one step away.
 
-## Screenshots
-
-| Homepage | Category View | Tool Detail |
-|---|---|---|
-| ![homepage](./public/screenshot-home.png) | ![category](./public/screenshot-category.png) | ![detail](./public/screenshot-detail.png) |
-
-<br>
-
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
-|---|---|
+| :-- | :-- |
 | Frontend | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, Lucide Icons |
-| Database & Auth | Supabase (PostgreSQL, Row Level Security, Auth) |
-| Hosting & Edge | Cloudflare Pages, `@opennextjs/cloudflare`, Cloudflare Edge Functions |
+| Database and auth | Supabase (PostgreSQL, RLS, Auth) |
+| Hosting and edge | Cloudflare Pages, `@opennextjs/cloudflare`, Cloudflare Edge Functions |
 
-<br>
+## Local setup
 
-## Project Structure
+You need Node.js 20+, npm or pnpm, and a Supabase project.
 
-```text
-crawlers/
-├── public/               # Static assets, preview images, and llms.txt
-│   ├── crawlers-banner.svg
-│   ├── screenshot-home.png
-│   ├── screenshot-category.png
-│   ├── screenshot-detail.png
-│   └── llms.txt
-├── scripts/              # Data ingestion, url verification, and SQL utilities
-│   ├── crawlAiExtensions.js
-│   ├── crawlAixploria.js
-│   ├── crawlBestAiAgents.js
-│   └── verifyAndCleanExtensions.js
-├── src/
-│   ├── app/               # Next.js App Router (pages, API v1 routes, tags, search)
-│   ├── components/        # Terminal UI components, cards, and overlay windows
-│   └── lib/                # Supabase client integration and helper utilities
-├── supabase/              # Database migrations, RLS policies, and RPC functions
-├── open-next.config.ts   # OpenNext Cloudflare adapter configuration
-└── wrangler.jsonc         # Cloudflare Pages deployment manifest
+```bash
+git clone https://github.com/SubhamPro11/crawlers.git
+cd crawlers
+npm install
 ```
 
-<br>
-
-## Local Setup
-
-**Prerequisites:** Node.js 20+, npm or pnpm, a Supabase project instance.
-
-Create `.env.local` in the root directory:
+Create `.env.local` in the root:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
@@ -118,49 +77,56 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 ```bash
-$ git clone https://github.com/SubhamPro11/crawlers.git
-$ cd crawlers
-$ npm install
-$ npm run dev
+npm run dev   # http://localhost:3000
 ```
 
-App runs locally at `http://localhost:3000`.
+## Deployment notes
 
-<br>
-
-## Deployment Notes
-
-Deployed to **Cloudflare Pages** via the OpenNext Cloudflare adapter (`@opennextjs/cloudflare`).
+Deployed to Cloudflare Pages through the OpenNext Cloudflare adapter.
 
 ```bash
-$ npm run build
-$ npx wrangler pages deploy .open-next/assets
+npm run build
+npx wrangler pages deploy .open-next/assets
 ```
 
-Background link verification and health checks run via Cloudflare Edge Functions calling Supabase RPC endpoints.
+Link verification and health checks run in Cloudflare Edge Functions that call Supabase RPC endpoints.
 
-<br>
+<details>
+<summary><b>Project structure</b></summary>
+
+```text
+crawlers/
+├── public/               # banner, screenshots, llms.txt
+├── scripts/              # ingestion, URL verification, SQL utilities
+│   ├── crawlAiExtensions.js
+│   ├── crawlAixploria.js
+│   ├── crawlBestAiAgents.js
+│   └── verifyAndCleanExtensions.js
+├── src/
+│   ├── app/              # App Router: pages, API v1, tags, search
+│   ├── components/       # terminal UI, cards, overlay windows
+│   └── lib/              # Supabase client and helpers
+├── supabase/             # migrations, RLS policies, RPC functions
+├── open-next.config.ts
+└── wrangler.jsonc
+```
+
+</details>
 
 ## Roadmap
 
 - [ ] Full-text search improvements
 - [ ] Public API rate-limit tiers
-- [ ] Expanded staleness detection coverage
+- [ ] Expanded staleness detection
 - [ ] User-submitted tool queue
-
-<br>
 
 ## Contributing
 
-Crawlers is built and maintained solo by Cryo (`SubhamPro11`). External PRs aren't currently accepted — bug reports and issues can be logged via GitHub.
-
-<br>
+Crawlers is built and maintained solo by Cryo (`SubhamPro11`). External PRs aren't accepted right now. Bug reports are welcome as GitHub issues.
 
 ## License
 
-Licensed under the **Mozilla Public License 2.0 (MPL-2.0)**. See [LICENSE](LICENSE) for details.
-
-<br>
+[Mozilla Public License 2.0](LICENSE).
 
 <p align="center"><sub>
   <a href="https://crawlers.dpdns.org">crawlers.dpdns.org</a> · built by <a href="https://github.com/SubhamPro11">@SubhamPro11</a>
